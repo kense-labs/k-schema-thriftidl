@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `c63faba36f269e8e227c99872f03c5f259fe12ff`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f9a3bebc9a148a705aa09ccacb67d5ec29ab2cca`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Apache Thrift IDL 解析器，校验 struct 编号字段 (1: required i64 id) 的正整数编号唯一性与合法基础类型，拒绝重复字段编号。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 1 个，为假的有 15 个。
 - 输入边界为覆盖合法编号字段、重复字段 ID、零/负字段 ID 与未知类型共 32 组样本。

@@ -1,6 +1,6 @@
 # k-schema-thriftidl
 
-K0388 · 服务接口定义 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0388 · 服务接口定义 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Apache Thrift IDL 解析器，校验 struct 编号字段 (1: required i64 id) 的正整数编号唯一性与合法基础类型，拒绝重复字段编号。
 
@@ -11,7 +11,7 @@ Apache Thrift IDL 解析器，校验 struct 编号字段 (1: required i64 id) �
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_thriftidl;`：
 
 ```sh
-k add kense-labs/k-schema-thriftidl --version "^0.1.0"
+k add kense-labs/k-schema-thriftidl --version "^0.1.1"
 k lock
 k audit
 ```
