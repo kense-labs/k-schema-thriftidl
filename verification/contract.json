@@ -1,0 +1,8 @@
+{
+  "scope": "Apache Thrift IDL 解析器，校验 struct 编号字段 (1: required i64 id) 的正整数编号唯一性与合法基础类型，拒绝重复字段编号。",
+  "domain": "覆盖合法编号字段、重复字段 ID、零/负字段 ID 与未知类型共 32 组样本。",
+  "mutant": [
+    "if dup_id {",
+    "if dup_id && false {"
+  ]
+}
