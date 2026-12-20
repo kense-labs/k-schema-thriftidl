@@ -11,5 +11,7 @@ fn main() {
     let dup = "struct User {\n  1: i64 id\n  1: string name\n}";
     let rc_d = schema_thriftidl::parse_service(dup, st);
     assert(rc_d == 3 && schema_thriftidl::thriftidl_diagnostic(rc_d) == "duplicate_field_id");
+    assert(schema_thriftidl::parse_service("struct S {\n  1: bogus x\n}", st) == 4);
+    assert(schema_thriftidl::thriftidl_diagnostic(4) == "unknown_thrift_type");
     print("E2E OK");
 }

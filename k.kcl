@@ -1,6 +1,6 @@
 package {
     name = "schema_thriftidl"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0388 K 服务接口定义 (数据格式与安全 / 契约与生成)"
