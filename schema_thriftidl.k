@@ -1,7 +1,7 @@
 namespace schema_thriftidl;
 
 import std;
-import .internal.core;
+import .internal.schema_thriftidl_core;
 
 struct ThriftField {
     fid:      i64      = 0,
@@ -44,7 +44,7 @@ fn parse_service(idl: const u8[:], out: ThriftStruct&) -> i64 {
         } else {
             let id_s, rest, ok_c = split_once(line, ':');
             if !ok_c { return 1; }
-            let fid, ok_id = core::parse_field_id(trim(id_s));
+            let fid, ok_id = schema_thriftidl_core::parse_field_id(trim(id_s));
             if !ok_id { return 2; }
             var dup_id = false;
             for i in next.count {
@@ -66,7 +66,7 @@ fn parse_service(idl: const u8[:], out: ThriftStruct&) -> i64 {
             }
             let ft, fn_raw, ok_sp = split_once(r, ' ');
             if !ok_sp { return 1; }
-            if !core::is_thrift_type(ft) { return 4; }
+            if !schema_thriftidl_core::is_thrift_type(ft) { return 4; }
             let fname = trim(fn_raw);
             if fname.len == 0 || fname.len > 23 || next.count >= 16 { return 1; }
             next.fields[next.count] = ThriftField { fid: fid, required: req, ftype: ft, name: fname };

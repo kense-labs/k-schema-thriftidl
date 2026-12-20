@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_thriftidl_core;
 
 import std;
 
