@@ -16,7 +16,7 @@ struct ThriftStruct {
     count:  i64             = 0,
 }
 
-fn thriftidl_diagnostic(rc: i64) -> const u8[:] {
+inline fn thriftidl_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "syntax_error"; }
     if rc == 2 { return "invalid_field_id"; }
@@ -32,8 +32,8 @@ fn parse_service(idl: const u8[:], out: ThriftStruct&) -> i64 {
         let line = trim(raw);
         if line.len == 0 || starts_with(line, "//") { continue; }
         if !in_s {
-            if !starts_with(line, "struct ") || !ends_with(line, "{") { return 1; }
-            let sn = trim(line[7..line.len - 1]);
+            if !schema_thriftidl_core::_k_sw(line, "struct ") || !schema_thriftidl_core::_k_ew(line, "{") { return 1; }
+            let sn = trim(schema_thriftidl_core::_k_sub(line, 7, line.len - 1));
             if sn.len == 0 || sn.len > 23 { return 1; }
             next.name = sn;
             in_s = true;
@@ -48,7 +48,7 @@ fn parse_service(idl: const u8[:], out: ThriftStruct&) -> i64 {
             if !ok_id { return 2; }
             var dup_id = false;
             for i in next.count {
-                if next.fields[i].fid == fid {
+                if next.fields[(i) & 15].fid == fid {
                     dup_id = true;
                     break;
                 }
@@ -60,16 +60,16 @@ fn parse_service(idl: const u8[:], out: ThriftStruct&) -> i64 {
             var req = false;
             if starts_with(r, "required ") {
                 req = true;
-                r = trim(r[9..]);
+                r = trim(schema_thriftidl_core::_k_sub(r, 9, r.len));
             } else if starts_with(r, "optional ") {
-                r = trim(r[9..]);
+                r = trim(schema_thriftidl_core::_k_sub(r, 9, r.len));
             }
             let ft, fn_raw, ok_sp = split_once(r, ' ');
             if !ok_sp { return 1; }
             if !schema_thriftidl_core::is_thrift_type(ft) { return 4; }
             let fname = trim(fn_raw);
             if fname.len == 0 || fname.len > 23 || next.count >= 16 { return 1; }
-            next.fields[next.count] = ThriftField { fid: fid, required: req, ftype: ft, name: fname };
+            next.fields[(next.count) & 15] = ThriftField { fid: fid, required: req, ftype: ft, name: fname };
             next.count += 1;
         }
     }
